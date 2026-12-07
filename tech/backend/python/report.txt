@@ -27,7 +27,7 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
         you can use isinstance(x, type(None)), but it looks bad and isinstance is mainly to check for types/classes/inheritance
 
 
-    5 + "hello" # throws an error
+    5 + "hello" # throws an error, there is no type coercion like JS 
 
     convert list to string
         "".join(list)
@@ -66,6 +66,10 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
     def foo(a, b)
     foo(1) # throws error unlike js, requires 2 args, except if b has a default value
 
+    def foo(a, b=[])
+    the defaul list is the same reference for each function call because that list is created at declaration time not call time
+    this is a known mutability gotcha
+
     you can nevenr have positionl args after kwargs
     foo(x = 2, 1,2) throws error
 
@@ -75,7 +79,7 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
     so in this case person1 == person2 is equivelant to person1 is person2 statement
     but as a general rule use (is, is not) to compare references
         someone could override __eq__ method
-        you need it to compare stuff to None (sont use obj == None)
+        you need it to compare stuff to None (dont use obj == None)
         it is also usable with True and False because they are classes, but (if condition:) and (if not condition:) is more pythonic
 
 ============collections============
@@ -197,7 +201,7 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
 ============dictionary: ordered (version 3.8+), changable, no duplicate keys============
     methods reference https://www.w3schools.com/python/python_dictionaries_methods.asp
     d[key]
-    d.get(key)
+    d.get(key) and getattr(object, key, default) for dynamically getting an object key's value
 
     d.keys() # a list
     The list of the keys is a view of the dictionary, meaning that any changes done to the dictionary will be reflected in the keys list.
@@ -253,14 +257,18 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
     isinstance(x, int)
 
     builtin
-        Text Type:	        str                             "hello"                                      
-        Numeric Types:	    int, float, complex             20, 20.0, 1j                                 
-        Sequence Types:     list, tuple, range              ["a", "b"], ("a", "b"), range(2)             
-        Mapping Type:       dict                            {"name": "moussa"}	         
-        Set Types:          set, frozenset                  {"a", "b"}, frozenset({"a", "b"})            
-        Boolean Type:       bool                            True, False                                  
-        Binary Types:       bytes, bytearray, memoryview    b"hello", bytearray(5), memoryview(bytes(5)) 
-        None Type:          NoneType                        None                                         
+        Text Type:	        str                               "hello"                                      
+        Numeric Types:	    int, float, complex               20, 20.0, 1j                                 
+        Sequence Types:     list, tuple, range                ["a", "b"], ("a", "b"), range(2)             
+        Mapping Type:       dict                              {"name": "moussa"}	         
+        Set Types:          set, frozenset                    {"a", "b"}, frozenset({"a", "b"})            
+        Boolean Type:       bool                              True, False                                  
+        Binary Types:       bytes, bytearray, memoryview      b"hello", bytearray(5), memoryview(bytes(5)) 
+        None Type:          NoneType                          None                                         
+
+
+        NON-MUTABLE      int, float, complex, str, tuple, bytes, frozenset, None, True, False
+        MUTABLE          list, bytearray, dict, set, User defined objects, Functions, Modules
 
 
 ============strings============
@@ -310,7 +318,7 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
     Comparison operators    ==, !=, >, <, =>, <=
     Logical operators       and, or, not
     Identity operators      is, is not (comapre object references) (dont use == to compare object references)
-    Membership operators    in, not in (checks if value in a sequence)
+    Membership operators    in, not in (checks if value in a sequence or collection)
     Bitwise operators       &, |, ^, ~, <<, >>
 
 ============if statements============
@@ -340,6 +348,8 @@ Check this Python roadmap for a COMPREHENSIVE infromation source
             print("Finally finished!")
 
 ============functions============
+    function are first class citizens just like JS
+
     def foo(name="moussa") default value
 
     def foo(*kids)

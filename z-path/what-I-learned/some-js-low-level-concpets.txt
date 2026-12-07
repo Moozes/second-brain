@@ -1,0 +1,31 @@
+What I learned skimming through MDN JS reference
+    Mutability
+    Primitive types are immutable
+    Non primitive types are mutable
+
+    The prototype inheritance chain
+
+    Programming in JS is basically 2 things
+        The core language: the ECMASCRIPT specification
+        The environement APIs: either Web Apis (DOM, Window, Document, fetch, localstorage...etc) or system APIs (node: global, fs, path, http) and there are other environements
+
+        JavaScript Runtime = Core JavaScript Engine + Environment APIs
+
+    Function closures
+
+    .map, .filter, .reduce  vs for..of, for, while
+    the functions are easy to read, and give better developer experience
+    the loops are more performant but only for really big data, 100,000 arrays items for example
+    the loops have more control like "break;", they support async, they loop over all collections not just arrays
+
+    the "in" operator in JS checks  for keys in objects
+
+    Typed arrays in ECMASCRIPT are used to read raw memory data (buffers), runtime envs like nodejs build abstractions over these 
+
+
+What I learned solving some leet code problems
+    Map and plain Object are the same
+    Map is better because it is iterable with for..of
+    You can iterate over Objects using for..in but it is slow and may spit out all properties: user defined -and- builtin
+    This does not happen with Maps because you only loop over user defined keys, you dont touch the prototype chain
+    In defining objects you may override a builtin property

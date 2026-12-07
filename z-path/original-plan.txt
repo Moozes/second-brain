@@ -6,7 +6,7 @@ Roadmap
 
     Level up projects 
 
-    Using AI professionaly and something called "Agentic development"
+    Using AI professionaly and something called "Agentic development" and mcp servers
 
     Rising in demand: Agentic development, MCP server development
 
@@ -18,7 +18,7 @@ Make parallel progress in frontend and backend
     - I need to know a pattern/syntax exists not memorize it
 
     Python
-    - skim through my syntax cheatsheet 
+    - skim through my syntax cheatsheet and understand mutability 
 
     DRF
     - work with serializers in isolation
